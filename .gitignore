@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# local agent tooling and screenshots (reinstall the skill from skills-lock.json)
+/.agents/
+/.claude/
+/.taste-skill/
+
+# client documents (pricing): keep out of the repo
+*.pdf
+!public/company-profile.pdf

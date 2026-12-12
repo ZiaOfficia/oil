@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #f4f1ea;
+  --color-paper-2: #ebe6db;
+  --color-ink: #14161a;
+  --color-muted: #5b5f66;
+  --color-line: #d9d3c6;
+  --color-flare: #c2410c;
+  --color-flare-ink: #9a3412;
+  --color-petrol: #0f2a2e;
+  --color-petrol-2: #16393e;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-head), ui-sans-serif, system-ui, sans-serif;
+
+  /* motion tokens (transitions.dev style: named durations + one out-curve) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-quick: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 640ms;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --edge: clamp(20px, 5vw, 72px);
+  --header-h: 72px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-flare);
+  color: white;
+}
+
+@layer components {
+.wrap {
+  width: 100%;
+  padding-inline: var(--edge);
+  margin-inline: auto;
+  max-width: 1440px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* ---- Hover micro-animations (taste rule 5) ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 15px;
+  transition:
+    transform var(--duration-quick) var(--ease-out),
+    background-color var(--duration-quick) var(--ease-out),
+    color var(--duration-quick) var(--ease-out);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(0.97); }
+.btn-primary { background: var(--color-flare); color: white; }
+.btn-primary:hover { background: var(--color-flare-ink); }
+.btn-ghost { box-shadow: inset 0 0 0 1px currentColor; }
+.btn .arrow { transition: transform var(--duration-quick) var(--ease-out); }
+.btn:hover .arrow { transform: translateX(3px); }
+
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size var(--duration-base) var(--ease-out);
+}
+.link-draw:hover { background-size: 100% 1px; }
+
+.card-lift {
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+.card-lift:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgb(20 22 26 / 0.35); }
+
+.photo-zoom { overflow: hidden; }
+.photo-zoom img { transition: transform var(--duration-slow) var(--ease-out); }
+.photo-zoom:hover img { transform: scale(1.03); }
+
+}
+
+/* ---- Hero entrance: lines rise with offset stagger (transitions.dev "texts reveal") ---- */
+.rise-line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.rise-line > span {
+  display: block;
+  transform: translateY(105%);
+  animation: rise var(--duration-slow) var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+@keyframes rise { to { transform: translateY(0); } }
+
+[data-enter] {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(12px);
+  animation: enter var(--duration-slow) var(--ease-out) forwards;
+  animation-delay: var(--d, 400ms);
+}
+@keyframes enter { to { opacity: 1; filter: blur(0); transform: none; } }
+
+/* live dot on the hero float card */
+.breathe { animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: 0.35; transform: scale(0.8); } }
+
+/* ---- Page transitions via the View Transitions API ---- */
+::view-transition-old(root) {
+  animation: vt-out var(--duration-base) var(--ease-out) both;
+}
+::view-transition-new(root) {
+  animation: vt-in var(--duration-slow) var(--ease-out) both;
+}
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); filter: blur(4px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+  html { scroll-behavior: auto; }
 }
