@@ -45,7 +45,7 @@ export default function Projects() {
         <ol className="mt-12 grid gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {phases.map((p, i) => (
             <li key={p.name} className="bg-paper p-6">
-              <span className="text-[13px] tabular-nums text-flare">0{i + 1}</span>
+              <span className="text-[13px] tabular-nums text-sky">0{i + 1}</span>
               <p className="mt-2 font-display text-[22px] font-medium">{p.name}</p>
               <p className="mt-2 text-[15px] text-muted">{p.text}</p>
             </li>

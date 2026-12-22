@@ -26,7 +26,7 @@ export function ServicesList() {
             <li key={s.slug} className="border-b border-line">
               <SmartLink href={`/services/${s.slug}`} className="group grid grid-cols-[36px_1fr_auto] items-baseline gap-3 py-5">
                 <span className="text-[13px] tabular-nums text-muted">{s.no}</span>
-                <span className={`font-display text-[18px] font-medium leading-snug tracking-tight transition-colors duration-200 ${linked ? "group-hover:text-flare" : ""}`}>
+                <span className={`font-display text-[18px] font-medium leading-snug tracking-tight transition-colors duration-200 ${linked ? "group-hover:text-leaf" : ""}`}>
                   {s.name}
                 </span>
                 {linked && (

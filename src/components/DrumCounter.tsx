@@ -52,7 +52,7 @@ export function DrumCounter({ value, suffix = "" }: { value: number; suffix?: st
           </span>
         );
       })}
-      {suffix && <span aria-hidden className="text-flare">{suffix}</span>}
+      {suffix && <span aria-hidden className="text-leaf">{suffix}</span>}
     </span>
   );
 }

@@ -65,7 +65,7 @@ export default function About() {
               Keep our clients&apos; facilities running with sound technical advice and reliable supply of the right equipment and chemicals.
             </p>
           </div>
-          <div className="rounded-[28px] bg-petrol p-8 text-white md:p-12">
+          <div className="rounded-[28px] bg-deep p-8 text-white md:p-12">
             <p className="eyebrow !text-white/55">Vision</p>
             <p className="mt-5 font-display text-[clamp(24px,2.4vw,34px)] font-light leading-[1.2]">
               To be the first call for oil, gas and water operators in the region who want consultancy and supply from one trusted partner.
@@ -81,7 +81,7 @@ export default function About() {
           <ol className="mt-6 border-t border-line">
             {objectives.map((o, i) => (
               <li key={o} className="grid grid-cols-[40px_1fr] gap-4 border-b border-line py-5 text-[17px]">
-                <span className="text-[13px] tabular-nums text-flare">0{i + 1}</span>
+                <span className="text-[13px] tabular-nums text-sky">0{i + 1}</span>
                 {o}
               </li>
             ))}

@@ -51,7 +51,7 @@ export function Arrow() {
 export function EnquiryCTA({ title = "Tell us what you need. We reply within one working day.", service }: { title?: string; service?: string }) {
   return (
     <section className="wrap pb-24">
-      <div className="grid gap-8 rounded-[28px] bg-petrol px-8 py-16 text-white md:grid-cols-12 md:items-center md:px-14">
+      <div className="grid gap-8 rounded-[28px] bg-deep px-8 py-16 text-white md:grid-cols-12 md:items-center md:px-14">
         <h2 className="font-display text-[clamp(28px,3.4vw,46px)] font-normal leading-[1.08] tracking-[-0.02em] md:col-span-7">{title}</h2>
         <div className="flex flex-col gap-3 sm:flex-row md:col-span-5 md:justify-end">
           {isLive("/contact") ? (

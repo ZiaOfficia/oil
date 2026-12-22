@@ -10,7 +10,7 @@ export function Intro() {
         <p className="eyebrow">Who we are</p>
         <p className="mt-6 font-display text-[clamp(28px,3.4vw,50px)] font-light leading-[1.14] tracking-[-0.015em]">
           We are a UAE technical support and trading company. Engineers advise on your facilities and projects, and our trading desk
-          supplies the equipment and chemicals they run on, <span className="text-flare">so one partner covers both.</span>
+          supplies the equipment and chemicals they run on, <span className="text-leaf">so one partner covers both.</span>
         </p>
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
           <SmartLink href="/about" whenHidden="hide" className="inline-flex items-center gap-2 text-[16px] font-medium link-draw">

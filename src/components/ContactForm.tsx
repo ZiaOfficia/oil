@@ -47,7 +47,7 @@ export function ContactForm() {
   }
 
   const field =
-    "mt-2 w-full rounded-xl border border-line bg-white/70 px-4 py-3 text-[16px] font-normal outline-none transition-[border-color,box-shadow] duration-200 focus:border-ink focus:shadow-[0_0_0_3px_rgb(194_65_12/0.15)]";
+    "mt-2 w-full rounded-xl border border-line bg-white/70 px-4 py-3 text-[16px] font-normal outline-none transition-[border-color,box-shadow] duration-200 focus:border-sky focus:shadow-[0_0_0_3px_rgb(0_105_168/0.15)]";
 
   return (
     <div className="rounded-[28px] border border-line bg-white/50 p-6 md:p-10">
@@ -61,7 +61,7 @@ export function ContactForm() {
             className="flex min-h-[460px] flex-col items-start justify-center"
           >
             <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden>
-              <circle cx="28" cy="28" r="27" fill="var(--color-flare)" />
+              <circle cx="28" cy="28" r="27" fill="var(--color-leaf)" />
               <motion.path d="M17 29l7 7 15-16" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, delay: 0.15, ease }} />
             </svg>
             <p className="mt-6 font-display text-[28px] font-medium">Enquiry received</p>
@@ -120,7 +120,7 @@ export function ContactForm() {
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
             {error && (
-              <p role="alert" className="rounded-xl bg-flare/10 px-4 py-3 text-[14px] text-flare-ink">
+              <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-[14px] text-danger">
                 {error}
               </p>
             )}

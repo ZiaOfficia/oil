@@ -52,7 +52,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <ul className="border-t border-line md:col-span-7 md:col-start-6">
           {s.scope.map((item, n) => (
             <li key={item} className="grid grid-cols-[40px_1fr] gap-4 border-b border-line py-5 text-[18px]">
-              <span className="text-[13px] tabular-nums text-flare">0{n + 1}</span>
+              <span className="text-[13px] tabular-nums text-sky">0{n + 1}</span>
               {item}
             </li>
           ))}
@@ -67,7 +67,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             ["Delivered with documents", "Certificates, data sheets and shipping papers come with every order."],
           ].map(([t, d], n) => (
             <div key={t}>
-              <span className="text-[13px] tabular-nums text-flare">Step {n + 1}</span>
+              <span className="text-[13px] tabular-nums text-sky">Step {n + 1}</span>
               <p className="mt-2 font-display text-[21px] font-medium">{t}</p>
               <p className="mt-2 text-[15px] text-muted">{d}</p>
             </div>
@@ -75,7 +75,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
         <Link href={`/services/${next.slug}`} className="group mt-10 flex items-baseline justify-between gap-6 border-y border-line py-8">
           <span className="text-[14px] text-muted">Next service</span>
-          <span className="font-display text-[clamp(22px,2.6vw,34px)] font-medium tracking-tight group-hover:text-flare transition-colors">
+          <span className="font-display text-[clamp(22px,2.6vw,34px)] font-medium tracking-tight group-hover:text-leaf transition-colors">
             {next.name} <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
           </span>
         </Link>

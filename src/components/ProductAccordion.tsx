@@ -23,7 +23,7 @@ export function ProductAccordion({ categories }: { categories: Category[] }) {
             >
               <span className="flex items-baseline gap-4">
                 <span className="text-[13px] tabular-nums text-muted">0{i + 1}</span>
-                <span className="font-display text-[clamp(20px,2vw,26px)] font-medium tracking-tight group-hover:text-flare transition-colors">{c.name}</span>
+                <span className="font-display text-[clamp(20px,2vw,26px)] font-medium tracking-tight group-hover:text-leaf transition-colors">{c.name}</span>
               </span>
               <span className="relative grid size-9 shrink-0 place-items-center rounded-full border border-line" aria-hidden>
                 <span className="absolute h-[1.5px] w-3.5 bg-ink" />
@@ -48,7 +48,7 @@ export function ProductAccordion({ categories }: { categories: Category[] }) {
                     <Link href={`/services/${c.service}`} className="link-draw">
                       About this service →
                     </Link>
-                    <Link href={`/contact?service=${c.service}`} className="text-flare link-draw">
+                    <Link href={`/contact?service=${c.service}`} className="text-leaf link-draw">
                       Request a quotation →
                     </Link>
                   </div>

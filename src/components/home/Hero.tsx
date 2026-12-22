@@ -49,7 +49,7 @@ export function Hero() {
         </div>
         <div className="absolute bottom-6 left-6 w-[min(300px,calc(100%-48px))] rounded-2xl border border-line bg-paper p-5">
           <p className="flex items-center gap-2 text-[13px] text-muted">
-            <span className="breathe inline-block size-2 rounded-full bg-[#16a34a]" />
+            <span className="breathe inline-block size-2 rounded-full bg-leaf-bright" />
             Enquiry desk open
           </p>
           <p className="mt-2 font-display text-[18px] font-semibold leading-snug">Send a spec sheet, get a quotation within one working day</p>

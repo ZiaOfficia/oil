@@ -1,15 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f4f1ea;
-  --color-paper-2: #ebe6db;
-  --color-ink: #14161a;
-  --color-muted: #5b5f66;
-  --color-line: #d9d3c6;
-  --color-flare: #c2410c;
-  --color-flare-ink: #9a3412;
-  --color-petrol: #0f2a2e;
-  --color-petrol-2: #16393e;
+  /* Palette taken from the GPTS logo (green #18b80c, blue #00a8ff).
+     leaf: actions and emphasis. sky: labels and numbering. deep: dark sections.
+     The -bright tones are the logo colours; use them on dark sections only. */
+  --color-paper: #f7fafb;
+  --color-paper-2: #e6f1f6;
+  --color-ink: #0b1c28;
+  --color-muted: #4d5f6b;
+  --color-line: #cfdee6;
+  --color-leaf: #0d7a05;
+  --color-leaf-ink: #0a5f04;
+  --color-leaf-bright: #18b80c;
+  --color-sky: #0069a8;
+  --color-sky-bright: #00a8ff;
+  --color-deep: #06283d;
+  --color-danger: #b42318;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-head), ui-sans-serif, system-ui, sans-serif;
@@ -39,7 +45,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-flare);
+  background: var(--color-leaf);
   color: white;
 }
 
@@ -55,7 +61,7 @@ body {
   font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--color-sky);
 }
 
 /* ---- Hover micro-animations (taste rule 5) ---- */
@@ -75,8 +81,10 @@ body {
 }
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: translateY(0) scale(0.97); }
-.btn-primary { background: var(--color-flare); color: white; }
-.btn-primary:hover { background: var(--color-flare-ink); }
+.btn-primary { background: var(--color-leaf); color: white; }
+.btn-primary:hover { background: var(--color-leaf-ink); }
+.bg-deep .btn-primary { background: var(--color-leaf-bright); color: var(--color-deep); }
+.bg-deep .btn-primary:hover { background: white; }
 .btn-ghost { box-shadow: inset 0 0 0 1px currentColor; }
 .btn .arrow { transition: transform var(--duration-quick) var(--ease-out); }
 .btn:hover .arrow { transform: translateX(3px); }
@@ -92,7 +100,7 @@ body {
     transform var(--duration-base) var(--ease-out),
     box-shadow var(--duration-base) var(--ease-out);
 }
-.card-lift:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgb(20 22 26 / 0.35); }
+.card-lift:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgb(6 40 61 / 0.35); }
 
 .photo-zoom { overflow: hidden; }
 .photo-zoom img { transition: transform var(--duration-slow) var(--ease-out); }

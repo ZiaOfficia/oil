@@ -132,7 +132,7 @@ export function Header() {
                           <Link href={`/services/${s.slug}`} className="group -mx-3 block rounded-xl px-3 py-3 transition-colors hover:bg-paper-2">
                             <span className="flex items-baseline gap-3">
                               <span className="text-[12px] tabular-nums text-muted">{s.no}</span>
-                              <span className="text-[15px] font-medium group-hover:text-flare transition-colors">{s.name}</span>
+                              <span className="text-[15px] font-medium group-hover:text-leaf transition-colors">{s.name}</span>
                             </span>
                             <span className="mt-0.5 block pl-[30px] text-[13px] text-muted">{s.short}</span>
                           </Link>

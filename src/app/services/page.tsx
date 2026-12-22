@@ -32,9 +32,9 @@ export default function Services() {
                     <Photo k={s.photo} className="aspect-[16/10] !rounded-[18px]" sizes="(max-width: 640px) 100vw, 33vw" />
                     <div className="flex flex-1 flex-col p-4">
                       <span className="text-[13px] tabular-nums text-muted">{s.no}</span>
-                      <span className="mt-1 font-display text-[21px] font-medium leading-snug tracking-tight group-hover:text-flare transition-colors">{s.name}</span>
+                      <span className="mt-1 font-display text-[21px] font-medium leading-snug tracking-tight group-hover:text-leaf transition-colors">{s.name}</span>
                       <span className="mt-2 text-[15px] text-muted">{s.short}</span>
-                      <span className="mt-auto pt-6 text-[14px] font-medium text-flare">
+                      <span className="mt-auto pt-6 text-[14px] font-medium text-leaf">
                         View service <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
                       </span>
                     </div>
