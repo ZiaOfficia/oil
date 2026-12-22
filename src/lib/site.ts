@@ -282,12 +282,12 @@ export function waLink(text = "Hello, I would like to make an enquiry.") {
  * ------------------------------------------------------------------ */
 export const livePages: string[] = [
   "/",
-  // "/about",
-  // "/services", // also turns on the 8 service detail pages
-  // "/industries",
-  // "/products",
-  // "/projects",
-  // "/contact",
+  "/about",
+  "/services", // also turns on the 8 service detail pages
+  "/industries",
+  "/products",
+  "/projects",
+  "/contact",
 ];
 
 /** True when the page an href points to is published. */
