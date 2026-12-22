@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   const channels = [
-    { k: "Email", v: site.email, href: `mailto:${site.email}` },
+    { k: "General", v: site.email, href: `mailto:${site.email}` },
+    { k: "Sales", v: site.salesEmail, href: `mailto:${site.salesEmail}` },
     { k: "Phone", v: site.phone, href: site.phoneHref },
     { k: "WhatsApp", v: "Chat with our enquiry desk", href: waLink(), external: true },
     { k: "Address", v: site.address },

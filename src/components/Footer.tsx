@@ -1,17 +1,24 @@
+import Image from "next/image";
 import { SmartLink } from "@/components/SmartLink";
 import { isLive, nav, services, site, waLink } from "@/lib/site";
+import logo from "@/logo/logo1.png";
 
 export function Footer() {
   return (
     <footer className="bg-petrol text-white/80">
       <div className="wrap grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
-          <p className="font-display text-[22px] font-semibold text-white">{site.name}</p>
-          <p className="mt-1 text-[13px] text-white/50">{site.legalName}</p>
+          <div className="inline-block rounded-xl bg-white px-4 py-3">
+            <Image src={logo} alt={`${site.name} logo`} sizes="200px" className="h-auto w-[200px]" />
+          </div>
+          <p className="mt-4 text-[13px] text-white/50">{site.legalName}</p>
           <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed">{site.tagline}.</p>
           <ul className="mt-6 space-y-1.5 text-[15px]">
             <li>
               <a href={`mailto:${site.email}`} className="text-white link-draw">{site.email}</a>
+            </li>
+            <li>
+              <a href={`mailto:${site.salesEmail}`} className="text-white link-draw">{site.salesEmail}</a>
             </li>
             <li>
               <a href={site.phoneHref} className="text-white link-draw">{site.phone}</a>

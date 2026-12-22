@@ -8,7 +8,8 @@ export const site = {
   tagline: "Oil and gas consultancy, equipment and chemicals trading",
   description:
     "Global Pipeline Line Technical Support FZE LLC provides oil and gas facilities consultancy, project management, and trading of oilfield equipment, spare parts, oilfield chemicals and water treatment chemicals.",
-  email: "info@globalpipeline.example", // TODO(client)
+  email: "info@gpts-ae.com",
+  salesEmail: "sales@gpts-ae.com", // quotations and trading enquiries
   phone: "+971 00 000 0000", // TODO(client)
   phoneHref: "tel:+971000000000", // TODO(client)
   whatsapp: "971000000000", // TODO(client): digits only, used for wa.me links

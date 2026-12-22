@@ -81,7 +81,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </Link>
       </section>
 
-      <EnquiryCTA title={`Need ${s.group === "Consultancy" ? "advice" : "a quotation"}? Email ${site.email} or send the form.`} service={s.slug} />
+      <EnquiryCTA title={`Need ${s.group === "Consultancy" ? "advice" : "a quotation"}? Email ${s.group === "Consultancy" ? site.email : site.salesEmail} or send the form.`} service={s.slug} />
     </>
   );
 }

@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { isLive, nav, services, site, waLink } from "@/lib/site";
+import logo from "@/logo/logo1.png";
 
 const liveNav = nav.filter((n) => isLive(n.href));
 const contactLive = isLive("/contact");
@@ -55,12 +57,8 @@ export function Header() {
       }`}
     >
       <div className="wrap flex h-[var(--header-h)] items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 font-display text-[19px] font-semibold tracking-tight" aria-label={`${site.name} home`}>
-          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden>
-            <rect width="26" height="26" rx="6" fill="var(--color-petrol)" />
-            <path d="M5 9h9a4 4 0 0 1 4 4v8" stroke="var(--color-flare)" strokeWidth="3" fill="none" />
-          </svg>
-          {site.name}
+        <Link href="/" className="shrink-0" aria-label={`${site.name} home`}>
+          <Image src={logo} alt="" sizes="180px" loading="eager" className="h-auto w-[150px] sm:w-[180px]" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main">
