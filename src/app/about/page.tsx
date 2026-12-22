@@ -24,7 +24,7 @@ export default function About() {
     { k: "Licence number", v: site.licence.number },
     { k: "Registered activities", v: `${services.length} (see Services)` },
     { k: "Registered address", v: site.address },
-  ];
+  ].filter((c) => !c.v.includes("TODO")); // unconfirmed details stay off the page
 
   return (
     <>

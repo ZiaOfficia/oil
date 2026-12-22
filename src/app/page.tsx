@@ -1,5 +1,6 @@
 import { EnquiryCTA } from "@/components/ui";
 import { Hero } from "@/components/home/Hero";
+import { PipelineJourney } from "@/components/home/PipelineJourney";
 import { Intro } from "@/components/home/Intro";
 import { ServicesList } from "@/components/home/ServicesList";
 import { Highlights } from "@/components/home/Highlights";
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <PipelineJourney />
       <Intro />
       <ServicesList />
       <Highlights />
